@@ -7,7 +7,8 @@ import java.io.File
 
 /**
  * The one place the rest of the app gets contacts from.
- * Screens and ViewModels never talk to Room directly, only to this class.
+ * Screens, ViewModels and the assistant never talk to Room directly, only to this class.
+ * The DAO comes in through the constructor, so tests can pass a Mockito mock instead (Lab 6).
  */
 class ContactsRepository(private val dao: ContactDao) {
 
@@ -18,6 +19,13 @@ class ContactsRepository(private val dao: ContactDao) {
         if (query.isBlank()) dao.getAll() else dao.search(query.trim())
 
     fun getContact(id: Long): Flow<Contact?> = dao.getById(id)
+
+    // One-time reads for the assistant, which works step by step instead of watching the screen.
+    suspend fun allContacts(): List<Contact> = dao.getAllOnce()
+
+    suspend fun findContact(id: Long): Contact? = dao.findById(id)
+
+    suspend fun groupsWithContacts(): List<GroupWithContacts> = dao.getGroupsWithContacts()
 
     /**
      * Inserts a new contact (id 0) or updates an existing one, and returns its id.
