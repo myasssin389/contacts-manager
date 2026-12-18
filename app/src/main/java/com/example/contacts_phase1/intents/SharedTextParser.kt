@@ -1,6 +1,6 @@
 package com.example.contacts_phase1.intents
 
-import android.util.Patterns
+import com.example.contacts_phase1.util.TextPatterns
 
 /** The details we could find in text that another app shared with us. */
 data class SharedContact(
@@ -18,12 +18,8 @@ data class SharedContact(
 object SharedTextParser {
 
     fun parse(text: String): SharedContact {
-        val email = Patterns.EMAIL_ADDRESS.matcher(text).let { matcher ->
-            if (matcher.find()) matcher.group() else ""
-        }
-        val phone = Patterns.PHONE.matcher(text).let { matcher ->
-            if (matcher.find()) matcher.group().trim() else ""
-        }
+        val email = TextPatterns.EMAIL.find(text)?.value.orEmpty()
+        val phone = TextPatterns.PHONE.find(text)?.value?.trim().orEmpty()
         // The name is the first line that has no digits and no "@".
         val name = text.lineSequence()
             .map { line -> line.trim() }
