@@ -3,17 +3,11 @@ package com.example.contacts_phase1.ui.edit
 import androidx.annotation.StringRes
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DateRange
@@ -26,7 +20,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
@@ -50,6 +43,8 @@ import androidx.compose.ui.unit.dp
 import com.example.contacts_phase1.R
 import com.example.contacts_phase1.data.Contact
 import com.example.contacts_phase1.data.Group
+import com.example.contacts_phase1.ui.components.AppTextField
+import com.example.contacts_phase1.ui.components.CenteredColumn
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -124,97 +119,81 @@ fun ContactEditScreen(
             )
         },
     ) { innerPadding ->
-        Box(
-            contentAlignment = Alignment.TopCenter,
-            modifier = Modifier
-                .padding(innerPadding)
-                .fillMaxSize(),
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                // widthIn keeps the form readable on tablets and in landscape.
-                modifier = Modifier
-                    .widthIn(max = 600.dp)
-                    .fillMaxWidth()
-                    .imePadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
+        CenteredColumn(innerPadding = innerPadding, spacing = 12.dp) {
+            photoPicker(photoPath, name) { newPath -> photoPath = newPath }
+
+            ContactField(
+                value = name,
+                onValueChange = { name = it },
+                label = R.string.label_name,
+                error = errors.name.takeIf { showErrors },
+                capitalization = KeyboardCapitalization.Words,
+            )
+            ContactField(
+                value = phone,
+                onValueChange = { phone = it },
+                label = R.string.label_phone,
+                error = errors.phone.takeIf { showErrors },
+                keyboardType = KeyboardType.Phone,
+            )
+            ContactField(
+                value = email,
+                onValueChange = { email = it },
+                label = R.string.label_email,
+                error = errors.email.takeIf { showErrors },
+                keyboardType = KeyboardType.Email,
+            )
+            ContactField(
+                value = city,
+                onValueChange = { city = it },
+                label = R.string.label_city,
+                error = null,
+                capitalization = KeyboardCapitalization.Words,
+                imeAction = ImeAction.Done,
+            )
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                photoPicker(photoPath, name) { newPath -> photoPath = newPath }
-
-                ContactField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = R.string.label_name,
-                    error = errors.name.takeIf { showErrors },
-                    capitalization = KeyboardCapitalization.Words,
-                )
-                ContactField(
-                    value = phone,
-                    onValueChange = { phone = it },
-                    label = R.string.label_phone,
-                    error = errors.phone.takeIf { showErrors },
-                    keyboardType = KeyboardType.Phone,
-                )
-                ContactField(
-                    value = email,
-                    onValueChange = { email = it },
-                    label = R.string.label_email,
-                    error = errors.email.takeIf { showErrors },
-                    keyboardType = KeyboardType.Email,
-                )
-                ContactField(
-                    value = city,
-                    onValueChange = { city = it },
-                    label = R.string.label_city,
-                    error = null,
-                    capitalization = KeyboardCapitalization.Words,
-                )
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    OutlinedButton(onClick = { showDatePicker = true }) {
-                        Icon(Icons.Filled.DateRange, contentDescription = null)
-                        Text(
-                            text = birthday?.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
-                                ?: stringResource(R.string.choose_birthday),
-                            modifier = Modifier.padding(start = 8.dp),
-                        )
-                    }
-                    if (birthday != null) {
-                        TextButton(onClick = { birthdayEpochDay = null }) {
-                            Text(stringResource(R.string.clear))
-                        }
+                OutlinedButton(onClick = { showDatePicker = true }) {
+                    Icon(Icons.Filled.DateRange, contentDescription = null)
+                    Text(
+                        text = birthday?.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
+                            ?: stringResource(R.string.choose_birthday),
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
+                }
+                if (birthday != null) {
+                    TextButton(onClick = { birthdayEpochDay = null }) {
+                        Text(stringResource(R.string.clear))
                     }
                 }
+            }
 
-                Text(
-                    text = stringResource(R.string.label_group),
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.fillMaxWidth(),
+            Text(
+                text = stringResource(R.string.label_group),
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+            ) {
+                FilterChip(
+                    selected = groupId == null,
+                    onClick = { groupId = null },
+                    label = { Text(stringResource(R.string.no_group)) },
                 )
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                ) {
+                groups.forEach { group ->
                     FilterChip(
-                        selected = groupId == null,
-                        onClick = { groupId = null },
-                        label = { Text(stringResource(R.string.no_group)) },
+                        selected = groupId == group.id,
+                        onClick = { groupId = group.id },
+                        label = { Text(group.name) },
                     )
-                    groups.forEach { group ->
-                        FilterChip(
-                            selected = groupId == group.id,
-                            onClick = { groupId = group.id },
-                            label = { Text(group.name) },
-                        )
-                    }
                 }
             }
         }
@@ -276,8 +255,10 @@ private object PastDatesOnly : SelectableDates {
     override fun isSelectableYear(year: Int): Boolean = year <= LocalDate.now().year
 }
 
-/** A text field with its label, and an error message underneath when [error] is not null. */
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * One form field: the shared [AppTextField] with the label and error given as string resources,
+ * since ContactValidator returns its errors that way.
+ */
 @Composable
 private fun ContactField(
     value: String,
@@ -286,22 +267,17 @@ private fun ContactField(
     @StringRes error: Int?,
     keyboardType: KeyboardType = KeyboardType.Text,
     capitalization: KeyboardCapitalization = KeyboardCapitalization.None,
+    imeAction: ImeAction = ImeAction.Next,
 ) {
-    OutlinedTextField(
+    AppTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(stringResource(label)) },
-        isError = error != null,
-        supportingText = if (error != null) {
-            { Text(stringResource(error)) }
-        } else {
-            null
-        },
-        singleLine = true,
+        label = stringResource(label),
+        error = error?.let { stringResource(it) },
         keyboardOptions = KeyboardOptions(
             capitalization = capitalization,
             keyboardType = keyboardType,
-            imeAction = ImeAction.Next,
+            imeAction = imeAction,
         ),
         modifier = Modifier.fillMaxWidth(),
     )
