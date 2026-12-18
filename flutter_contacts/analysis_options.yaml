@@ -1,0 +1,14 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    prefer_final_locals: true
+
+# The code is written with lines up to 120 characters; `dart format .` keeps that width.
+formatter:
+  page_width: 120

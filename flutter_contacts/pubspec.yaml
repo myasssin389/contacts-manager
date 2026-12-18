@@ -1,0 +1,32 @@
+name: flutter_contacts
+description: "A small Flutter version of the contacts app (FNI 421 Phase 2, outside project)."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Picks a photo with the system photo picker, like PickVisualMedia in the Android app.
+  image_picker: ^1.2.4
+  # The app's own folder, where picked photos are copied (filesDir/photos in the Android app).
+  path_provider: ^2.1.6
+  # The "Share contact" chooser, like Intent.createChooser(ACTION_SEND) in the Android app.
+  share_plus: ^13.3.1
+  # Saves the contacts and settings on the phone, like Room / DataStore in the Android app.
+  shared_preferences: ^2.3.2
+  # Opens the dialer, messages, email and map apps, like the implicit Intents in the Android app.
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Runs the tests in integration_test/ inside the real app on a phone or emulator.
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
