@@ -1,24 +1,18 @@
 package com.example.contacts_phase1.ui.list
 
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.contacts_phase1.R
 import com.example.contacts_phase1.data.Contact
 import com.example.contacts_phase1.ui.components.ContactPhoto
+import com.example.contacts_phase1.ui.components.FavoriteButton
+import com.example.contacts_phase1.ui.theme.ContactsTheme
 
 /** One compact line of the contact list: photo, name, phone and group, and a favorite heart. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -45,16 +39,22 @@ fun ContactRow(
             ContactPhoto(photoPath = contact.photoPath, name = contact.name, size = 48.dp)
         },
         trailingContent = {
-            IconButton(onClick = onToggleFavorite) {
-                Icon(
-                    imageVector = if (contact.isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                    contentDescription = stringResource(
-                        if (contact.isFavorite) R.string.remove_favorite else R.string.add_favorite
-                    ),
-                    tint = if (contact.isFavorite) MaterialTheme.colorScheme.tertiary else LocalContentColor.current,
-                )
-            }
+            FavoriteButton(isFavorite = contact.isFavorite, onClick = onToggleFavorite)
         },
         modifier = modifier.clickable(onClick = onClick),
     )
+}
+
+// Lab 5: @Preview shows the row in Android Studio's Split view, without running the app.
+@Preview(showBackground = true)
+@Composable
+private fun ContactRowPreview() {
+    ContactsTheme {
+        ContactRow(
+            contact = Contact(id = 1, name = "Sara Ahmed", phone = "0100 123 4567", isFavorite = true),
+            groupName = "Work",
+            onClick = {},
+            onToggleFavorite = {},
+        )
+    }
 }
