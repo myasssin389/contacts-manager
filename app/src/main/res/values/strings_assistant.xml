@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">Assistant</string>
+    <string name="open_assistant">Open the assistant</string>
+    <string name="new_chat">New chat</string>
+    <string name="assistant_hint">Ask about your contacts…</string>
+    <string name="send_message">Send</string>
+    <string name="assistant_intro">I can find, add, change and delete contacts, and open the dialer, messages, email or maps for you. Try:</string>
+    <string name="assistant_example_add">Add Sara Ahmed, 0100 123 4567, to Work</string>
+    <string name="assistant_example_birthdays">Who has a birthday this month?</string>
+    <string name="assistant_example_favorite">Make Omar a favorite and text him that I\'m on my way</string>
+    <string name="assistant_thinking">Thinking…</string>
+    <string name="assistant_used_tools">Did: %1$s</string>
+    <string name="assistant_no_answer">Done.</string>
+    <string name="assistant_stopped">I stopped because this took too many steps. Try asking in a simpler way.</string>
+    <string name="assistant_you">You</string>
+    <string name="assistant_name">Assistant</string>
+
+    <!-- What the assistant is doing, shown while a tool runs and under its answer -->
+    <string name="tool_search_contacts">searched contacts</string>
+    <string name="tool_list_groups">listed groups</string>
+    <string name="tool_add_contact">added a contact</string>
+    <string name="tool_update_contact">changed a contact</string>
+    <string name="tool_delete_contact">deleted a contact</string>
+    <string name="tool_call_contact">opened the dialer</string>
+    <string name="tool_send_sms">opened messages</string>
+    <string name="tool_send_email">opened email</string>
+    <string name="tool_show_on_map">opened the map</string>
+    <string name="tool_open_contact">opened a contact</string>
+
+    <string name="confirm_delete_title">Delete this contact?</string>
+    <string name="confirm_delete_message">The assistant wants to delete %1$s (%2$s). This cannot be undone.</string>
+
+    <string name="assistant_no_key_title">The assistant needs a Gemini API key</string>
+    <string name="assistant_no_key_steps">1. Get a free key at aistudio.google.com (Get API key).\n2. Add this line to local.properties in the project folder:\nGEMINI_API_KEY=your-key\n3. Build and run the app again.</string>
+
+    <string name="error_missing_key">There is no Gemini API key in this build. Add GEMINI_API_KEY to local.properties.</string>
+    <string name="error_bad_key">Gemini did not accept the API key. Check GEMINI_API_KEY in local.properties.</string>
+    <string name="error_rate_limited">Too many requests for the free Gemini quota. Wait a minute and try again.</string>
+    <string name="error_network">Could not reach Gemini. Check the internet connection.</string>
+    <string name="error_server">Gemini had a problem answering. Try again.</string>
+    <string name="error_blocked">Gemini would not answer that request.</string>
+    <string name="error_bad_response">Something went wrong reading the answer. Try again.</string>
+    <string name="dismiss">Dismiss</string>
+</resources>
