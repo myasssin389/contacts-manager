@@ -19,12 +19,19 @@ object ContactIntents {
         start(context, Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)))
     }
 
-    fun sendSms(context: Context, phone: String) {
-        start(context, Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", phone, null)))
+    /** Opens the messages app; [message] (from the assistant) is filled in when it is not empty. */
+    fun sendSms(context: Context, phone: String, message: String = "") {
+        val intent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", phone, null))
+        if (message.isNotBlank()) intent.putExtra("sms_body", message)
+        start(context, intent)
     }
 
-    fun sendEmail(context: Context, email: String) {
-        start(context, Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email, null)))
+    /** Opens the email app; the assistant can fill in a [subject] and a [message]. */
+    fun sendEmail(context: Context, email: String, subject: String = "", message: String = "") {
+        val intent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email, null))
+        if (subject.isNotBlank()) intent.putExtra(Intent.EXTRA_SUBJECT, subject)
+        if (message.isNotBlank()) intent.putExtra(Intent.EXTRA_TEXT, message)
+        start(context, intent)
     }
 
     /** Opens a map app searching for the place, like geo:0,0?q=coffee in Lecture 3. */
