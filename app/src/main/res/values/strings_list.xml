@@ -16,4 +16,8 @@
     <string name="no_matches">No contacts match your search.</string>
     <string name="no_favorites">No favorites yet. Tap the heart next to a contact to add one.</string>
     <string name="contact_photo">Photo of %1$s</string>
+    <!-- Phase 2: the top-bar button that opens the separate Flutter app -->
+    <string name="open_flutter_app">Flutter</string>
+    <string name="open_flutter_app_description">Open the Flutter app</string>
+    <string name="flutter_app_not_installed">The Flutter app is not installed. Run "flutter run" in the flutter_contacts folder first.</string>
 </resources>
