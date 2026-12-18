@@ -2,12 +2,14 @@ package com.example.contacts_phase1
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.contacts_phase1.intents.FlutterAppLauncher
 import com.example.contacts_phase1.ui.ContactViewModel
 import com.example.contacts_phase1.ui.list.ContactListScreen
 import com.example.contacts_phase1.ui.theme.ContactsTheme
@@ -20,6 +22,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Lab 2: logs every lifecycle callback of this screen (Logcat tag ContactsLifecycle).
+        lifecycle.addObserver(LifecycleLogger("MainActivity"))
         enableEdgeToEdge()
         setContent {
             ContactsTheme {
@@ -35,6 +39,8 @@ class MainActivity : ComponentActivity() {
                     onSearch = viewModel::saveCurrentSearch,
                     onRemoveRecentSearch = viewModel::removeRecentSearch,
                     onClearRecentSearches = viewModel::clearRecentSearches,
+                    onAssistantClick = ::openAssistant,
+                    onFlutterClick = ::openFlutterApp,
                 )
             }
         }
@@ -45,6 +51,18 @@ class MainActivity : ComponentActivity() {
         val intent = Intent(this, DetailActivity::class.java)
         intent.putExtra(DetailActivity.EXTRA_CONTACT_ID, contactId)
         startActivity(intent)
+    }
+
+    /** Phase 2: explicit Intent to the AI assistant. */
+    private fun openAssistant() {
+        startActivity(Intent(this, AssistantActivity::class.java))
+    }
+
+    /** Phase 2: opens the separate Flutter app, or says how to install it. */
+    private fun openFlutterApp() {
+        if (!FlutterAppLauncher.open(this)) {
+            Toast.makeText(this, R.string.flutter_app_not_installed, Toast.LENGTH_LONG).show()
+        }
     }
 
     /** Explicit Intent with no extra: the edit screen opens empty, for a new contact. */
