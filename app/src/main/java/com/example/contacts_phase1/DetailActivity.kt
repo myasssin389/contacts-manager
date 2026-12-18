@@ -21,6 +21,7 @@ class DetailActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        lifecycle.addObserver(LifecycleLogger("DetailActivity"))
         // Read the extra that MainActivity put into the Intent.
         val contactId = intent.getLongExtra(EXTRA_CONTACT_ID, NO_ID)
         if (contactId == NO_ID) {

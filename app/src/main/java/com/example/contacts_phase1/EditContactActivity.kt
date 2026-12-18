@@ -31,6 +31,7 @@ class EditContactActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        lifecycle.addObserver(LifecycleLogger("EditContactActivity"))
         val contactId = intent.getLongExtra(EXTRA_CONTACT_ID, NEW_CONTACT)
         val shared = sharedContactFromIntent()
 

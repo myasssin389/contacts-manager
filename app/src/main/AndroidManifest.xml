@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Phase 2: the assistant sends the conversation to the Gemini API over the internet. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+        Phase 2: Android 11+ hides other apps unless we name them here (package visibility).
+        This lets the "Flutter" button find and open the separate Flutter app.
+    -->
+    <queries>
+        <package android:name="com.example.flutter_contacts" />
+    </queries>
+
     <application
         android:name=".ContactsApplication"
         android:allowBackup="true"
@@ -50,6 +61,16 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+
+        <!--
+            Phase 2: the AI assistant, opened from the contact list with an explicit Intent.
+            adjustResize keeps the message box above the keyboard.
+        -->
+        <activity
+            android:name=".AssistantActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
