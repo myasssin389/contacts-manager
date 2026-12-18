@@ -22,6 +22,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,7 +32,6 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -48,18 +48,21 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.contacts_phase1.R
 import com.example.contacts_phase1.data.Contact
 import com.example.contacts_phase1.ui.ContactListUiState
+import com.example.contacts_phase1.ui.components.AppTextField
 
 /**
  * The home screen: search box with recent searches, favorites filter, A–Z / Z–A sort and the contact list.
  * Its data comes in as [state] and clicks go out through the lambdas (state hoisting); it only remembers
  * small UI details itself: whether the search box is focused, and the list's scroll position.
- * The last three parameters have defaults, so the screen also works before MainActivity passes them.
+ * The last four parameters have defaults, so the screen also works before MainActivity passes them.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -74,6 +77,8 @@ fun ContactListScreen(
     onSearch: () -> Unit = {},
     onRemoveRecentSearch: (String) -> Unit = {},
     onClearRecentSearches: () -> Unit = {},
+    onAssistantClick: () -> Unit = {},
+    onFlutterClick: () -> Unit = {},
 ) {
     // clearFocus() takes the focus away from the search box: its highlight goes and the keyboard closes.
     val focusManager = LocalFocusManager.current
@@ -101,6 +106,26 @@ fun ContactListScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.contacts_title)) },
                 actions = {
+                    // Phase 2: opens the AI assistant (AssistantActivity).
+                    IconButton(
+                        onClick = {
+                            focusManager.clearFocus()
+                            onAssistantClick()
+                        },
+                    ) {
+                        Icon(Icons.Filled.Face, contentDescription = stringResource(R.string.open_assistant))
+                    }
+                    // Phase 2: opens the separate Flutter app (flutter_contacts/).
+                    val flutterDescription = stringResource(R.string.open_flutter_app_description)
+                    TextButton(
+                        onClick = {
+                            focusManager.clearFocus()
+                            onFlutterClick()
+                        },
+                        modifier = Modifier.semantics { contentDescription = flutterDescription },
+                    ) {
+                        Text(stringResource(R.string.open_flutter_app))
+                    }
                     // Shows the current order; tapping switches it.
                     TextButton(
                         onClick = {
@@ -131,11 +156,11 @@ fun ContactListScreen(
                 .padding(innerPadding)
                 .fillMaxSize(),
         ) {
-            OutlinedTextField(
+            AppTextField(
                 value = state.query,
                 onValueChange = onQueryChange,
-                placeholder = { Text(stringResource(R.string.search_hint)) },
-                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                placeholder = stringResource(R.string.search_hint),
+                leadingIcon = Icons.Filled.Search,
                 trailingIcon = if (state.query.isNotEmpty()) {
                     {
                         IconButton(onClick = { onQueryChange("") }) {
@@ -145,7 +170,6 @@ fun ContactListScreen(
                 } else {
                     null
                 },
-                singleLine = true,
                 // The keyboard shows a Search key; pressing it leaves the box, which saves the search.
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
