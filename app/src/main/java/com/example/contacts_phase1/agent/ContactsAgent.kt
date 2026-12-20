@@ -94,6 +94,7 @@ class ContactsAgent(
             - Before changing, deleting, calling or messaging someone, find their id with search_contacts.
               If several contacts match, ask the user which one they mean.
             - delete_contact asks the user to confirm on screen. If they say no, accept it and do not try again.
+            - Only say something was done if the tool result has "ok": true. If it failed, say so briefly and explain why; never claim success.
             - Calling, texting and emailing open another app; tell the user they still press Call or Send there.
             - Write dates as YYYY-MM-DD when you pass them to tools.
             - Answer briefly, in the same language the user writes in (for example Arabic or English).
