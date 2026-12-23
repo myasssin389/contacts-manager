@@ -174,7 +174,3 @@ The Flutter app does the same with `flutter_contacts/lib/widgets/`.
 | Person 4 | Theme and contact list | Assistant chat screen, previews, `AssistantScreenTest` |
 | Person 5 | Detail and edit screens | Agent tools, shared patterns, `ContactToolsTest`, `ContactValidatorTest`, `ContactEditScreenTest` |
 | Person 6 | Intents to other apps and the photo picker | Flutter app and its tests, Intent extras, `SharedTextParserTest` |
-
-## Credit
-
-Inspired by [ContactList](https://github.com/ndenicolais/ContactList) by Nicola De Nicolais (MIT License, Copyright (c) 2023 Nicola De Nicolais).
